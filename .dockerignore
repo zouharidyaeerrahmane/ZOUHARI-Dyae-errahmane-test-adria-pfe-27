@@ -1,0 +1,14 @@
+.git
+.idea
+**/.idea
+**/.git
+**/*.iml
+**/*.log
+**/*.bak
+**/.gradle
+**/src
+**/target/classes
+**/target/test-classes
+**/target/surefire-reports
+**/target/*.jar.original
+.env
