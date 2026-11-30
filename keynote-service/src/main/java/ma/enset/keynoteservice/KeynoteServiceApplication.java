@@ -24,21 +24,21 @@ public class KeynoteServiceApplication {
             keynoteRepository.save(Keynote.builder()
                     .firstName("Hassan")
                     .lastName("Alami")
-                    .email("hassan@example.com")
+                    .email("dezy@gmail.com")
                     .function("Professor")
                     .build());
 
             keynoteRepository.save(Keynote.builder()
                     .firstName("Imane")
                     .lastName("Bennani")
-                    .email("imane@example.com")
+                    .email("dyaeerrahmane@gmail.com")
                     .function("Software Engineer")
                     .build());
 
             keynoteRepository.save(Keynote.builder()
                     .firstName("Mohamed")
                     .lastName("Amrani")
-                    .email("mohamed@example.com")
+                    .email("mohamed@gmail.com")
                     .function("Researcher")
                     .build());
 
