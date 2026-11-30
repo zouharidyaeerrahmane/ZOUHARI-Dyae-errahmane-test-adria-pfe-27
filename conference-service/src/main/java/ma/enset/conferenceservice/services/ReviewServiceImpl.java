@@ -34,6 +34,7 @@ public class ReviewServiceImpl implements ReviewService {
             Long conferenceId) {
 
         if (!conferenceRepository.existsById(conferenceId)) {
+
             throw new ConferenceNotFoundException(
                     "Conference not found with id: " + conferenceId
             );
@@ -49,14 +50,7 @@ public class ReviewServiceImpl implements ReviewService {
     @Override
     public ReviewResponseDTO getReviewById(Long id) {
 
-        Review review = reviewRepository.findById(id)
-                .orElseThrow(() ->
-                        new ReviewNotFoundException(
-                                "Review not found with id: " + id
-                        )
-                );
-
-        return reviewMapper.fromReview(review);
+        return reviewMapper.fromReview(findReview(id));
     }
 
     @Override
@@ -81,9 +75,9 @@ public class ReviewServiceImpl implements ReviewService {
         review.setDate(LocalDate.now());
         review.setConference(conference);
 
-        Review savedReview = reviewRepository.save(review);
+        conference.getReviews().add(review);
 
-        conference.getReviews().add(savedReview);
+        Review savedReview = reviewRepository.save(review);
 
         updateConferenceScore(conference);
 
@@ -97,12 +91,7 @@ public class ReviewServiceImpl implements ReviewService {
 
         validateStars(reviewRequestDTO.getStars());
 
-        Review review = reviewRepository.findById(id)
-                .orElseThrow(() ->
-                        new ReviewNotFoundException(
-                                "Review not found with id: " + id
-                        )
-                );
+        Review review = findReview(id);
 
         review.setText(reviewRequestDTO.getText());
         review.setStars(reviewRequestDTO.getStars());
@@ -117,18 +106,23 @@ public class ReviewServiceImpl implements ReviewService {
     @Override
     public void deleteReview(Long id) {
 
-        Review review = reviewRepository.findById(id)
-                .orElseThrow(() ->
-                        new ReviewNotFoundException(
-                                "Review not found with id: " + id
-                        )
-                );
+        Review review = findReview(id);
 
         Conference conference = review.getConference();
 
         conference.getReviews().remove(review);
 
         updateConferenceScore(conference);
+    }
+
+    private Review findReview(Long id) {
+
+        return reviewRepository.findById(id)
+                .orElseThrow(() ->
+                        new ReviewNotFoundException(
+                                "Review not found with id: " + id
+                        )
+                );
     }
 
     private void updateConferenceScore(Conference conference) {
@@ -140,13 +134,12 @@ public class ReviewServiceImpl implements ReviewService {
                 .orElse(0.0);
 
         conference.setScore(score);
-
-        conferenceRepository.save(conference);
     }
 
     private void validateStars(int stars) {
 
         if (stars < 1 || stars > 5) {
+
             throw new IllegalArgumentException(
                     "Stars must be between 1 and 5"
             );

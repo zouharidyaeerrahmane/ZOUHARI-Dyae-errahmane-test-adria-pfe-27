@@ -3,6 +3,7 @@ package ma.enset.conferenceservice.entities;
 import jakarta.persistence.*;
 import lombok.*;
 import ma.enset.conferenceservice.enums.ConferenceType;
+import ma.enset.conferenceservice.models.Keynote;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -38,6 +39,9 @@ public class Conference {
     private double score;
 
     private Long keynoteId;
+
+    @Transient
+    private Keynote keynote;
 
     @OneToMany(
             mappedBy = "conference",
